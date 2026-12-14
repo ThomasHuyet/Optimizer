@@ -1,0 +1,197 @@
+{
+  "$schema": "./template.schema.json",
+  "id": "handstand",
+  "version": 1,
+  "title": "Tenir un handstand en 6 semaines",
+  "category": "sport",
+  "description": "Du gainage au mur puis en équilibre libre : six semaines pour tenir 10 secondes sur les mains.",
+  "durationDays": {
+    "min": 42,
+    "max": 42
+  },
+  "needsTargetDate": false,
+  "finalStepId": "mesure-libre",
+  "cyclable": false,
+  "phases": [
+    {
+      "id": "bases",
+      "order": 1,
+      "title": "Bases (sem. 1–2)",
+      "steps": [
+        {
+          "id": "hollow",
+          "order": 1,
+          "title": "Mesurer son gainage hollow body",
+          "kind": "M",
+          "config": {
+            "metric": "Gainage hollow body",
+            "unit": "s",
+            "direction": "up",
+            "scale": {
+              "type": "numeric"
+            },
+            "target": 30,
+            "baseline": "ask"
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 0
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "mobilite",
+          "order": 2,
+          "title": "Séances mobilité poignets/épaules + gainage",
+          "kind": "R",
+          "config": {
+            "targetSessions": 6,
+            "frequency": {
+              "count": 3,
+              "per": "week"
+            },
+            "sessionMinutes": 20
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 0,
+            "windowDays": 14
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "mur",
+      "order": 2,
+      "title": "Mur (sem. 3–4)",
+      "steps": [
+        {
+          "id": "mesure-mur",
+          "order": 1,
+          "title": "Mesurer le handstand ventre au mur",
+          "kind": "M",
+          "config": {
+            "metric": "Handstand ventre au mur",
+            "unit": "s",
+            "direction": "up",
+            "scale": {
+              "type": "numeric"
+            },
+            "target": 45,
+            "baseline": "ask"
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 14
+          },
+          "dependsOn": [
+            "mobilite"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "seances-mur",
+          "order": 2,
+          "title": "Séances au mur : montées, tenues, épaules ouvertes",
+          "kind": "R",
+          "config": {
+            "targetSessions": 6,
+            "frequency": {
+              "count": 3,
+              "per": "week"
+            },
+            "sessionMinutes": 25
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 14,
+            "windowDays": 14
+          },
+          "dependsOn": [
+            "mobilite"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "libre",
+      "order": 3,
+      "title": "Libre (sem. 5–6)",
+      "steps": [
+        {
+          "id": "sortie-secours",
+          "order": 1,
+          "title": "Apprendre la sortie de secours (roue latérale)",
+          "description": "Savoir sortir de l'équilibre sans tomber sur le dos, avant tout travail sans mur.",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 28
+          },
+          "dependsOn": [
+            "seances-mur"
+          ],
+          "mandatory": true,
+          "optional": false
+        },
+        {
+          "id": "kick-ups",
+          "order": 2,
+          "title": "Séances de kick-ups et d'équilibre libre",
+          "kind": "R",
+          "config": {
+            "targetSessions": 8,
+            "frequency": {
+              "count": 4,
+              "per": "week"
+            },
+            "sessionMinutes": 20
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 28,
+            "windowDays": 14
+          },
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "mesure-libre",
+          "order": 3,
+          "title": "Mesurer le handstand libre",
+          "description": "Mesure autant de fois que tu veux : la courbe s'affiche sur le dashboard.",
+          "kind": "M",
+          "config": {
+            "metric": "Handstand libre",
+            "unit": "s",
+            "direction": "up",
+            "scale": {
+              "type": "numeric"
+            },
+            "target": 10,
+            "baseline": 0
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 28,
+            "windowDays": 14
+          },
+          "dependsOn": [
+            "sortie-secours"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    }
+  ]
+}

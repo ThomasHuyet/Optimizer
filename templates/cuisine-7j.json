@@ -1,0 +1,231 @@
+{
+  "$schema": "./template.schema.json",
+  "id": "cuisine-7j",
+  "version": 1,
+  "title": "Apprendre à cuisiner en 7 jours",
+  "category": "cuisine",
+  "description": "Une technique de base par jour pendant une semaine, puis un repas complet le septième jour.",
+  "durationDays": {
+    "min": 8,
+    "max": 8
+  },
+  "needsTargetDate": false,
+  "params": [
+    {
+      "key": "regime",
+      "label": "Régime alimentaire",
+      "type": "choice",
+      "options": [
+        "omnivore",
+        "végétarien"
+      ],
+      "default": "omnivore",
+      "required": true
+    }
+  ],
+  "finalStepId": "repas-complet",
+  "cyclable": false,
+  "phases": [
+    {
+      "id": "preparation",
+      "order": 1,
+      "title": "Préparation",
+      "steps": [
+        {
+          "id": "equipement",
+          "order": 1,
+          "title": "Réunir l'équipement de base",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "couteau",
+                "label": "Couteau de chef"
+              },
+              {
+                "id": "planche",
+                "label": "Planche"
+              },
+              {
+                "id": "poele",
+                "label": "Poêle"
+              },
+              {
+                "id": "casserole",
+                "label": "Casserole"
+              },
+              {
+                "id": "plaque",
+                "label": "Plaque de four"
+              },
+              {
+                "id": "spatule",
+                "label": "Spatule"
+              },
+              {
+                "id": "balance",
+                "label": "Balance"
+              }
+            ],
+            "userItems": false,
+            "threshold": 6
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 0
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "courses",
+          "order": 2,
+          "title": "Faire les courses de la semaine",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 0
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "techniques",
+      "order": 2,
+      "title": "Une technique par jour",
+      "steps": [
+        {
+          "id": "decoupe",
+          "order": 1,
+          "title": "Découpe : légumes en dés et émincés",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 1
+          },
+          "dependsOn": [
+            "equipement",
+            "courses"
+          ],
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Ce qui a raté ?"
+        },
+        {
+          "id": "feculents",
+          "order": 2,
+          "title": "Féculents : pâtes, riz, semoule",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 2
+          },
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Ce qui a raté ?"
+        },
+        {
+          "id": "oeufs",
+          "order": 3,
+          "title": "Œufs : brouillés, au plat, omelette",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 3
+          },
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Ce qui a raté ?"
+        },
+        {
+          "id": "sauce",
+          "order": 4,
+          "title": "Sauce : vinaigrette et sauce tomate",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 4
+          },
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Ce qui a raté ?"
+        },
+        {
+          "id": "legumes-rotis",
+          "order": 5,
+          "title": "Légumes rôtis au four",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 5
+          },
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Ce qui a raté ?"
+        },
+        {
+          "id": "proteine",
+          "order": 6,
+          "title": "Cuire une protéine adaptée à ton régime ({regime})",
+          "description": "Viande ou poisson si omnivore ; tofu, tempeh ou légumineuses si végétarien.",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 6
+          },
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Ce qui a raté ?"
+        },
+        {
+          "id": "repas-complet",
+          "order": 7,
+          "title": "Repas complet : entrée + plat avec 3 techniques de la semaine",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 7
+          },
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Ce qui a raté ?"
+        }
+      ]
+    },
+    {
+      "id": "bilan",
+      "order": 3,
+      "title": "Bilan",
+      "steps": [
+        {
+          "id": "refaire-seul",
+          "order": 1,
+          "title": "Refaire des recettes seul, sans tutoriel",
+          "kind": "R",
+          "config": {
+            "targetSessions": 3
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 8,
+            "windowDays": 13
+          },
+          "mandatory": false,
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

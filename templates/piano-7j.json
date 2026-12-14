@@ -1,0 +1,182 @@
+{
+  "$schema": "./template.schema.json",
+  "id": "piano-7j",
+  "version": 1,
+  "title": "Jouer {morceau} au piano en 7 jours",
+  "category": "creatif",
+  "description": "Un morceau très simple, main droite puis main gauche, puis les deux mains ensemble en une semaine.",
+  "durationDays": {
+    "min": 7,
+    "max": 7
+  },
+  "needsTargetDate": false,
+  "params": [
+    {
+      "key": "morceau",
+      "label": "Morceau (ex. Au clair de la lune, Ode à la joie)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "instrument",
+      "label": "Instrument",
+      "type": "choice",
+      "options": [
+        "piano",
+        "clavier"
+      ],
+      "default": "piano",
+      "required": true
+    }
+  ],
+  "prerequisites": [
+    "Avoir un piano ou un clavier à disposition"
+  ],
+  "finalStepId": "jouer",
+  "cyclable": false,
+  "phases": [
+    {
+      "id": "bases",
+      "order": 1,
+      "title": "Bases",
+      "steps": [
+        {
+          "id": "reperer",
+          "order": 1,
+          "title": "Repérer les notes sur le clavier et la position des mains",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 1
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "main-droite",
+      "order": 2,
+      "title": "Main droite",
+      "steps": [
+        {
+          "id": "melodie",
+          "order": 1,
+          "title": "Travailler la mélodie de {morceau} main droite",
+          "kind": "R",
+          "config": {
+            "targetSessions": 2,
+            "frequency": {
+              "count": 2,
+              "per": "day"
+            },
+            "sessionMinutes": 15
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 2
+          },
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "main-gauche",
+      "order": 3,
+      "title": "Main gauche",
+      "steps": [
+        {
+          "id": "accompagnement",
+          "order": 1,
+          "title": "Travailler l'accompagnement main gauche",
+          "kind": "R",
+          "config": {
+            "targetSessions": 2,
+            "frequency": {
+              "count": 2,
+              "per": "day"
+            },
+            "sessionMinutes": 15
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 3
+          },
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "deux-mains",
+      "order": 4,
+      "title": "Deux mains",
+      "steps": [
+        {
+          "id": "assembler",
+          "order": 1,
+          "title": "Assembler lentement, section par section",
+          "kind": "R",
+          "config": {
+            "targetSessions": 4,
+            "frequency": {
+              "count": 2,
+              "per": "day"
+            },
+            "sessionMinutes": 20
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 4,
+            "windowDays": 1
+          },
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "tempo",
+          "order": 2,
+          "title": "Monter le tempo",
+          "kind": "R",
+          "config": {
+            "targetSessions": 2,
+            "frequency": {
+              "count": 2,
+              "per": "day"
+            }
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 6
+          },
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "order": 5,
+      "title": "Fin",
+      "steps": [
+        {
+          "id": "jouer",
+          "order": 1,
+          "title": "Jouer {morceau} en entier sans s'arrêter",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 7
+          },
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Nombre d'erreurs, ressenti ?"
+        }
+      ]
+    }
+  ]
+}

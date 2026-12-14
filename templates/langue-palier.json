@@ -1,0 +1,264 @@
+{
+  "$schema": "./template.schema.json",
+  "id": "langue-palier",
+  "version": 1,
+  "title": "Passer de {niveauDepart} à {niveauCible} en {langue}",
+  "category": "apprentissage",
+  "description": "Six mois de pratique régulière pour franchir un palier, puis un nouveau cycle vers le suivant.",
+  "durationDays": {
+    "min": 180,
+    "max": 180
+  },
+  "needsTargetDate": false,
+  "params": [
+    {
+      "key": "langue",
+      "label": "Langue",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "niveauDepart",
+      "label": "Niveau de départ",
+      "type": "choice",
+      "options": [
+        "A0",
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1"
+      ],
+      "default": "A0",
+      "required": true
+    },
+    {
+      "key": "niveauCible",
+      "label": "Niveau cible",
+      "type": "choice",
+      "options": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ],
+      "default": "A1",
+      "required": true
+    },
+    {
+      "key": "minutes",
+      "label": "Minutes de pratique par jour",
+      "type": "number",
+      "default": 15,
+      "required": true
+    }
+  ],
+  "finalStepId": "test-final",
+  "cyclable": true,
+  "phases": [
+    {
+      "id": "demarrage",
+      "order": 1,
+      "title": "Démarrage",
+      "steps": [
+        {
+          "id": "test-initial",
+          "order": 1,
+          "title": "Faire un test de niveau en {langue}",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 0
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Niveau obtenu ?"
+        },
+        {
+          "id": "ressources",
+          "order": 2,
+          "title": "Choisir ses ressources",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "app-cours",
+                "label": "App ou cours"
+              },
+              {
+                "id": "manuel-podcast",
+                "label": "Manuel ou podcast"
+              },
+              {
+                "id": "partenaire",
+                "label": "Partenaire de conversation"
+              }
+            ],
+            "userItems": false,
+            "threshold": 2
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 0,
+            "windowDays": 7
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "pratique",
+      "order": 2,
+      "title": "Pratique (mois 1–6)",
+      "steps": [
+        {
+          "id": "pratique-quotidienne",
+          "order": 1,
+          "title": "Pratique quotidienne de {minutes} min",
+          "kind": "R",
+          "config": {
+            "targetSessions": 150,
+            "frequency": {
+              "count": 6,
+              "per": "week"
+            }
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 7,
+            "windowDays": 173
+          },
+          "dependsOn": [
+            "ressources"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "conversation",
+          "order": 2,
+          "title": "Conversation avec un natif ou un tuteur",
+          "kind": "R",
+          "config": {
+            "targetSessions": 20,
+            "frequency": {
+              "count": 1,
+              "per": "week"
+            }
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 30,
+            "windowDays": 150
+          },
+          "dependsOn": [
+            "ressources"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "vocabulaire",
+          "order": 3,
+          "title": "Vocabulaire actif",
+          "description": "Saisie mensuelle. Ordre de grandeur : environ 1 000 mots pour A2.",
+          "kind": "M",
+          "config": {
+            "metric": "Mots connus",
+            "unit": "mots",
+            "direction": "up",
+            "scale": {
+              "type": "numeric"
+            },
+            "target": "ask",
+            "baseline": "ask"
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 7,
+            "windowDays": 173
+          },
+          "dependsOn": [
+            "ressources"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "points-etape",
+      "order": 3,
+      "title": "Points d'étape",
+      "steps": [
+        {
+          "id": "mi-parcours",
+          "order": 1,
+          "title": "Auto-évaluation à mi-parcours",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 90
+          },
+          "dependsOn": [
+            "ressources"
+          ],
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Ce qui bloque ?"
+        }
+      ]
+    },
+    {
+      "id": "fin-cycle",
+      "order": 4,
+      "title": "Fin de cycle",
+      "steps": [
+        {
+          "id": "test-final",
+          "order": 1,
+          "title": "Test de niveau final en {langue}",
+          "kind": "M",
+          "config": {
+            "metric": "Niveau",
+            "direction": "up",
+            "scale": {
+              "type": "ordinal",
+              "values": [
+                "A0",
+                "A1",
+                "A2",
+                "B1",
+                "B2",
+                "C1",
+                "C2"
+              ]
+            },
+            "target": {
+              "param": "niveauCible"
+            },
+            "baseline": {
+              "param": "niveauDepart"
+            }
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 180
+          },
+          "dependsOn": [
+            "mi-parcours"
+          ],
+          "mandatory": true,
+          "optional": false
+        }
+      ]
+    }
+  ]
+}
