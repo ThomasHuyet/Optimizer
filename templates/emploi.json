@@ -1,0 +1,290 @@
+{
+  "$schema": "./template.schema.json",
+  "id": "emploi",
+  "version": 1,
+  "title": "Trouver un poste de {poste}",
+  "category": "pratique",
+  "description": "Cadrer sa recherche, préparer son dossier et tenir un rythme de candidatures jusqu'à une offre acceptée.",
+  "durationDays": {
+    "min": 56,
+    "max": 84
+  },
+  "needsTargetDate": false,
+  "params": [
+    {
+      "key": "poste",
+      "label": "Poste visé",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "zone",
+      "label": "Zone géographique",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "parSemaine",
+      "label": "Candidatures par semaine",
+      "type": "number",
+      "default": 5,
+      "required": true
+    }
+  ],
+  "finalStepId": "accepter",
+  "cyclable": false,
+  "phases": [
+    {
+      "id": "cadrage",
+      "order": 1,
+      "title": "Cadrage",
+      "steps": [
+        {
+          "id": "criteres",
+          "order": 1,
+          "title": "Définir le poste cible et 3 critères non négociables",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 1
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Tes 3 critères ?"
+        },
+        {
+          "id": "entreprises",
+          "order": 2,
+          "title": "Lister 20 entreprises cibles ({zone})",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 3
+          },
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Ta liste ?"
+        }
+      ]
+    },
+    {
+      "id": "dossier",
+      "order": 2,
+      "title": "Dossier",
+      "steps": [
+        {
+          "id": "cv",
+          "order": 1,
+          "title": "Mettre à jour le CV",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 5
+          },
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "lettre",
+          "order": 2,
+          "title": "Rédiger une lettre de motivation type",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 7
+          },
+          "mandatory": false,
+          "optional": true
+        },
+        {
+          "id": "profils",
+          "order": 3,
+          "title": "Mettre à jour ses profils",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "linkedin",
+                "label": "LinkedIn"
+              },
+              {
+                "id": "wttj",
+                "label": "Welcome to the Jungle"
+              },
+              {
+                "id": "indeed",
+                "label": "Indeed"
+              },
+              {
+                "id": "france-travail",
+                "label": "France Travail"
+              }
+            ],
+            "userItems": false,
+            "threshold": 2
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 7
+          },
+          "dependsOn": [
+            "cv"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "recherche",
+      "order": 3,
+      "title": "Recherche",
+      "steps": [
+        {
+          "id": "candidatures",
+          "order": 1,
+          "title": "Envoyer des candidatures",
+          "description": "Une session = une candidature envoyée.",
+          "kind": "R",
+          "config": {
+            "targetSessions": {
+              "param": "parSemaine",
+              "factor": 8
+            },
+            "frequency": {
+              "count": {
+                "param": "parSemaine"
+              },
+              "per": "week"
+            }
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 7,
+            "windowDays": 56
+          },
+          "dependsOn": [
+            "cv"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "reseau",
+          "order": 2,
+          "title": "Relancer son réseau",
+          "kind": "R",
+          "config": {
+            "targetSessions": 8,
+            "frequency": {
+              "count": 1,
+              "per": "week"
+            }
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 7,
+            "windowDays": 56
+          },
+          "dependsOn": [
+            "criteres"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "entretiens",
+          "order": 3,
+          "title": "Entretiens obtenus",
+          "kind": "M",
+          "config": {
+            "metric": "Entretiens obtenus",
+            "unit": "entretiens",
+            "direction": "up",
+            "scale": {
+              "type": "numeric"
+            },
+            "target": 5,
+            "baseline": 0
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 7,
+            "windowDays": 77
+          },
+          "dependsOn": [
+            "cv"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "entretiens",
+      "order": 4,
+      "title": "Entretiens",
+      "steps": [
+        {
+          "id": "preparer-entretien",
+          "order": 1,
+          "title": "Préparer chaque entretien",
+          "description": "Décoche les items après chaque entretien pour réutiliser la checklist.",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "recherche",
+                "label": "Recherche sur l'entreprise"
+              },
+              {
+                "id": "pitch",
+                "label": "Pitch de 2 min"
+              },
+              {
+                "id": "questions",
+                "label": "3 questions à poser"
+              },
+              {
+                "id": "reponses",
+                "label": "Réponses aux questions classiques"
+              }
+            ],
+            "userItems": false,
+            "threshold": "all"
+          },
+          "dependsOn": [
+            "cv"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "order": 5,
+      "title": "Fin",
+      "steps": [
+        {
+          "id": "accepter",
+          "order": 1,
+          "title": "Accepter une offre",
+          "kind": "S",
+          "config": {},
+          "dependsOn": [
+            "cv"
+          ],
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Poste et salaire ?"
+        }
+      ]
+    }
+  ]
+}

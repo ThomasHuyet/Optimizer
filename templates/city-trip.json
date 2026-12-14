@@ -1,0 +1,266 @@
+{
+  "$schema": "./template.schema.json",
+  "id": "city-trip",
+  "version": 1,
+  "title": "City trip à {destination}",
+  "category": "evenement",
+  "description": "Préparer un court séjour en ville en trois à quatre semaines, de la réservation au sac.",
+  "durationDays": {
+    "min": 21,
+    "max": 28
+  },
+  "needsTargetDate": true,
+  "params": [
+    {
+      "key": "destination",
+      "label": "Destination",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "nuits",
+      "label": "Nombre de nuits",
+      "type": "number",
+      "default": 2,
+      "required": true
+    },
+    {
+      "key": "budget",
+      "label": "Budget total (€)",
+      "type": "number",
+      "required": false
+    },
+    {
+      "key": "voyageurs",
+      "label": "Nombre de voyageurs",
+      "type": "number",
+      "default": 1,
+      "required": true
+    }
+  ],
+  "finalStepId": "partir",
+  "cyclable": false,
+  "phases": [
+    {
+      "id": "cadrage",
+      "order": 1,
+      "title": "Cadrage",
+      "steps": [
+        {
+          "id": "cadrer",
+          "order": 1,
+          "title": "Fixer dates, budget et participants",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -28
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Budget par personne ?"
+        }
+      ]
+    },
+    {
+      "id": "reservations",
+      "order": 2,
+      "title": "Réservations",
+      "steps": [
+        {
+          "id": "transport",
+          "order": 1,
+          "title": "Réserver le transport vers {destination}",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -25
+          },
+          "dependsOn": [
+            "cadrer"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "logement",
+          "order": 2,
+          "title": "Réserver le logement",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -25
+          },
+          "dependsOn": [
+            "cadrer"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "reserver-tot",
+          "order": 3,
+          "title": "Réserver ce qui se remplit vite (musées, restaurants, événements)",
+          "kind": "C",
+          "config": {
+            "items": [],
+            "userItems": true,
+            "threshold": "all"
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -21,
+            "windowDays": 11
+          },
+          "dependsOn": [
+            "transport",
+            "logement"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "programme",
+      "order": 3,
+      "title": "Programme",
+      "steps": [
+        {
+          "id": "activites",
+          "order": 1,
+          "title": "Lister les activités par jour",
+          "description": "Au moins une activité par nuit sur place.",
+          "kind": "C",
+          "config": {
+            "items": [],
+            "userItems": true,
+            "threshold": {
+              "param": "nuits"
+            }
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -14,
+            "windowDays": 9
+          },
+          "dependsOn": [
+            "transport",
+            "logement"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "trajets",
+          "order": 2,
+          "title": "Prévoir les trajets sur place (pass transport, vélo)",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -7
+          },
+          "dependsOn": [
+            "transport",
+            "logement"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "depart",
+      "order": 4,
+      "title": "Départ",
+      "steps": [
+        {
+          "id": "documents",
+          "order": 1,
+          "title": "Vérifier les documents",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "identite",
+                "label": "Pièce d'identité valide"
+              },
+              {
+                "id": "ceam",
+                "label": "Carte européenne d'assurance maladie (voyage dans l'UE)"
+              },
+              {
+                "id": "billets",
+                "label": "Billets"
+              },
+              {
+                "id": "confirmation-logement",
+                "label": "Confirmation du logement"
+              }
+            ],
+            "userItems": false,
+            "threshold": "all"
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -7,
+            "windowDays": 5
+          },
+          "dependsOn": [
+            "transport",
+            "logement"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "sac",
+          "order": 2,
+          "title": "Faire le sac",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "chargeur",
+                "label": "Chargeur"
+              },
+              {
+                "id": "adaptateur",
+                "label": "Adaptateur si besoin"
+              },
+              {
+                "id": "medicaments",
+                "label": "Médicaments"
+              }
+            ],
+            "userItems": true,
+            "threshold": "all"
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -1
+          },
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "partir",
+          "order": 3,
+          "title": "Partir",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": 0
+          },
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    }
+  ]
+}

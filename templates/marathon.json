@@ -1,0 +1,307 @@
+{
+  "$schema": "./template.schema.json",
+  "id": "marathon",
+  "version": 1,
+  "title": "Courir le marathon {course}",
+  "category": "sport",
+  "description": "Seize semaines de préparation, calées à rebours depuis la date de la course.",
+  "durationDays": {
+    "min": 112,
+    "max": 112
+  },
+  "needsTargetDate": true,
+  "params": [
+    {
+      "key": "course",
+      "label": "Nom de la course",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "tempsVise",
+      "label": "Temps visé (facultatif)",
+      "type": "text",
+      "required": false
+    }
+  ],
+  "prerequisites": [
+    "Courir 10 km confortablement"
+  ],
+  "finalStepId": "finir",
+  "cyclable": false,
+  "phases": [
+    {
+      "id": "lancement",
+      "order": 1,
+      "title": "Lancement",
+      "steps": [
+        {
+          "id": "inscription",
+          "order": 1,
+          "title": "S'inscrire à {course}",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -112
+          },
+          "dependsOn": [],
+          "mandatory": true,
+          "optional": false
+        },
+        {
+          "id": "administratif",
+          "order": 2,
+          "title": "Vérifier les prérequis administratifs",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "certificat",
+                "label": "Certificat médical ou équivalent exigé par la course"
+              },
+              {
+                "id": "licence",
+                "label": "Licence éventuelle"
+              }
+            ],
+            "userItems": false,
+            "threshold": "all"
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -112,
+            "windowDays": 82
+          },
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "order": 2,
+      "title": "Base (sem. 1–6)",
+      "steps": [
+        {
+          "id": "endurance",
+          "order": 1,
+          "title": "Sorties en endurance fondamentale",
+          "kind": "R",
+          "config": {
+            "targetSessions": 18,
+            "frequency": {
+              "count": 3,
+              "per": "week"
+            }
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -112,
+            "windowDays": 42
+          },
+          "dependsOn": [
+            "inscription"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "longue-base",
+          "order": 2,
+          "title": "Distance de la sortie longue",
+          "kind": "M",
+          "config": {
+            "metric": "Distance de la sortie longue",
+            "unit": "km",
+            "direction": "up",
+            "scale": {
+              "type": "numeric"
+            },
+            "target": 21,
+            "baseline": "ask"
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -112,
+            "windowDays": 42
+          },
+          "dependsOn": [
+            "inscription"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "developpement",
+      "order": 3,
+      "title": "Développement (sem. 7–13)",
+      "steps": [
+        {
+          "id": "seances-dev",
+          "order": 1,
+          "title": "Séances dont 1 sortie longue et 1 séance d'allure",
+          "kind": "R",
+          "config": {
+            "targetSessions": 28,
+            "frequency": {
+              "count": 4,
+              "per": "week"
+            }
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -70,
+            "windowDays": 49
+          },
+          "dependsOn": [
+            "endurance"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "longue-dev",
+          "order": 2,
+          "title": "Distance de la sortie longue",
+          "kind": "M",
+          "config": {
+            "metric": "Distance de la sortie longue",
+            "unit": "km",
+            "direction": "up",
+            "scale": {
+              "type": "numeric"
+            },
+            "target": 32,
+            "baseline": "ask"
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -70,
+            "windowDays": 49
+          },
+          "dependsOn": [
+            "longue-base"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "semi",
+          "order": 3,
+          "title": "Course test : semi-marathon",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -42
+          },
+          "dependsOn": [
+            "endurance"
+          ],
+          "mandatory": false,
+          "optional": true,
+          "notePrompt": "Temps réalisé ?"
+        }
+      ]
+    },
+    {
+      "id": "affutage",
+      "order": 4,
+      "title": "Affûtage (sem. 14–16)",
+      "steps": [
+        {
+          "id": "allegees",
+          "order": 1,
+          "title": "Séances allégées",
+          "kind": "R",
+          "config": {
+            "targetSessions": 8,
+            "frequency": {
+              "count": 3,
+              "per": "week"
+            }
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -21,
+            "windowDays": 20
+          },
+          "dependsOn": [
+            "seances-dev"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "checklist-course",
+          "order": 2,
+          "title": "Checklist jour de course",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "dossard",
+                "label": "Dossard récupéré"
+              },
+              {
+                "id": "tenue",
+                "label": "Tenue testée"
+              },
+              {
+                "id": "chaussures",
+                "label": "Chaussures rodées"
+              },
+              {
+                "id": "ravitaillement",
+                "label": "Ravitaillement testé"
+              },
+              {
+                "id": "trajet",
+                "label": "Trajet prévu"
+              }
+            ],
+            "userItems": false,
+            "threshold": "all"
+          },
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": -7,
+            "windowDays": 6
+          },
+          "dependsOn": [
+            "seances-dev"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "course",
+      "order": 5,
+      "title": "Course",
+      "steps": [
+        {
+          "id": "finir",
+          "order": 1,
+          "title": "Finir {course}",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "target",
+            "offsetDays": 0
+          },
+          "dependsOn": [
+            "inscription"
+          ],
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Temps réalisé ?"
+        }
+      ]
+    }
+  ]
+}

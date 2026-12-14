@@ -1,0 +1,201 @@
+{
+  "$schema": "./template.schema.json",
+  "id": "biere",
+  "version": 1,
+  "title": "Brasser sa première bière",
+  "category": "cuisine",
+  "description": "Du matériel à la dégustation : brassage, fermentation et garde en bouteille, en cinq à six semaines.",
+  "durationDays": {
+    "min": 35,
+    "max": 42
+  },
+  "needsTargetDate": false,
+  "params": [
+    {
+      "key": "style",
+      "label": "Style visé",
+      "type": "text",
+      "default": "blonde",
+      "required": true
+    },
+    {
+      "key": "methode",
+      "label": "Méthode",
+      "type": "choice",
+      "options": [
+        "kit débutant",
+        "tout-grain"
+      ],
+      "default": "kit débutant",
+      "required": true
+    }
+  ],
+  "warnings": [
+    "Brassage pour ta consommation personnelle : en France, la vente demande une déclaration préalable."
+  ],
+  "finalStepId": "deguster",
+  "cyclable": false,
+  "phases": [
+    {
+      "id": "preparation",
+      "order": 1,
+      "title": "Préparation",
+      "steps": [
+        {
+          "id": "materiel",
+          "order": 1,
+          "title": "Acheter le matériel et les ingrédients",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "fermenteur",
+                "label": "Fermenteur"
+              },
+              {
+                "id": "barboteur",
+                "label": "Barboteur"
+              },
+              {
+                "id": "thermometre",
+                "label": "Thermomètre"
+              },
+              {
+                "id": "densimetre",
+                "label": "Densimètre"
+              },
+              {
+                "id": "desinfectant",
+                "label": "Désinfectant"
+              },
+              {
+                "id": "bouteilles",
+                "label": "Bouteilles et capsules"
+              },
+              {
+                "id": "ingredients",
+                "label": "Ingrédients pour une {style}"
+              }
+            ],
+            "userItems": false,
+            "threshold": "all"
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 0,
+            "windowDays": 7
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "brassage",
+      "order": 2,
+      "title": "Brassage",
+      "steps": [
+        {
+          "id": "desinfecter",
+          "order": 1,
+          "title": "Désinfecter tout le matériel",
+          "kind": "S",
+          "config": {},
+          "mandatory": true,
+          "optional": false
+        },
+        {
+          "id": "brasser",
+          "order": 2,
+          "title": "Brasser et mettre en fermentation",
+          "kind": "S",
+          "config": {},
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Densité initiale ?"
+        }
+      ]
+    },
+    {
+      "id": "fermentation",
+      "order": 3,
+      "title": "Fermentation",
+      "steps": [
+        {
+          "id": "fermentation",
+          "order": 1,
+          "title": "Fermentation principale",
+          "kind": "W",
+          "config": {
+            "durationDays": 14
+          },
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "densite",
+          "order": 2,
+          "title": "Densité stable sur 2 jours",
+          "description": "Cible donnée par ta recette. Deux mesures identiques à un jour d'écart signalent la fin de la fermentation.",
+          "kind": "M",
+          "config": {
+            "metric": "Densité",
+            "direction": "down",
+            "scale": {
+              "type": "numeric"
+            },
+            "target": "ask",
+            "baseline": "ask"
+          },
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "embouteillage",
+      "order": 4,
+      "title": "Embouteillage",
+      "steps": [
+        {
+          "id": "embouteiller",
+          "order": 1,
+          "title": "Embouteiller avec le sucre de refermentation",
+          "kind": "S",
+          "config": {},
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "garde",
+          "order": 2,
+          "title": "Refermentation et garde en bouteille",
+          "kind": "W",
+          "config": {
+            "durationDays": 14
+          },
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "degustation",
+      "order": 5,
+      "title": "Dégustation",
+      "steps": [
+        {
+          "id": "deguster",
+          "order": 1,
+          "title": "Déguster et noter",
+          "kind": "S",
+          "config": {},
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Goût, défauts, à changer la prochaine fois ?"
+        }
+      ]
+    }
+  ]
+}

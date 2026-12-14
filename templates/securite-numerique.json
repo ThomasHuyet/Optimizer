@@ -1,0 +1,263 @@
+{
+  "$schema": "./template.schema.json",
+  "id": "securite-numerique",
+  "version": 1,
+  "title": "Sécuriser sa vie numérique",
+  "category": "apprentissage",
+  "description": "Mots de passe solides, double authentification et sauvegardes : les bases pour ne plus craindre un piratage ou une perte de données.",
+  "durationDays": {
+    "min": 14,
+    "max": 21
+  },
+  "needsTargetDate": false,
+  "finalStepId": "bilan",
+  "cyclable": false,
+  "phases": [
+    {
+      "id": "mots-de-passe",
+      "order": 1,
+      "title": "Mots de passe",
+      "steps": [
+        {
+          "id": "gestionnaire",
+          "order": 1,
+          "title": "Installer un gestionnaire de mots de passe",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 1
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "migrer-comptes",
+          "order": 2,
+          "title": "Migrer les comptes critiques",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "email",
+                "label": "Email principal"
+              },
+              {
+                "id": "banque",
+                "label": "Banque"
+              },
+              {
+                "id": "operateur",
+                "label": "Téléphone / opérateur"
+              },
+              {
+                "id": "reseaux",
+                "label": "Réseaux sociaux"
+              },
+              {
+                "id": "compte-os",
+                "label": "Compte Google, Apple ou Microsoft"
+              },
+              {
+                "id": "administration",
+                "label": "Impôts / administration"
+              }
+            ],
+            "userItems": false,
+            "threshold": "all"
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 2,
+            "windowDays": 5
+          },
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "comptes",
+      "order": 2,
+      "title": "Comptes",
+      "steps": [
+        {
+          "id": "activer-2fa",
+          "order": 1,
+          "title": "Activer la double authentification (2FA)",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "email",
+                "label": "Email principal"
+              },
+              {
+                "id": "banque",
+                "label": "Banque"
+              },
+              {
+                "id": "operateur",
+                "label": "Téléphone / opérateur"
+              },
+              {
+                "id": "reseaux",
+                "label": "Réseaux sociaux"
+              },
+              {
+                "id": "compte-os",
+                "label": "Compte Google, Apple ou Microsoft"
+              },
+              {
+                "id": "administration",
+                "label": "Impôts / administration"
+              }
+            ],
+            "userItems": false,
+            "threshold": "all"
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 5,
+            "windowDays": 5
+          },
+          "dependsOn": [
+            "gestionnaire"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "verifier-fuites",
+          "order": 2,
+          "title": "Vérifier les fuites de données et changer les mots de passe concernés",
+          "description": "Saisis tes adresses email sur haveibeenpwned.com.",
+          "kind": "S",
+          "config": {},
+          "dependsOn": [
+            "gestionnaire"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "supprimer-comptes",
+          "order": 3,
+          "title": "Supprimer les comptes inutilisés",
+          "kind": "C",
+          "config": {
+            "items": [],
+            "userItems": true,
+            "threshold": 5
+          },
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "appareils",
+      "order": 3,
+      "title": "Appareils",
+      "steps": [
+        {
+          "id": "autorisations",
+          "order": 1,
+          "title": "Contrôler les autorisations des apps du téléphone",
+          "kind": "C",
+          "config": {
+            "items": [
+              {
+                "id": "localisation",
+                "label": "Localisation"
+              },
+              {
+                "id": "micro",
+                "label": "Micro"
+              },
+              {
+                "id": "camera",
+                "label": "Caméra"
+              },
+              {
+                "id": "contacts",
+                "label": "Contacts"
+              }
+            ],
+            "userItems": false,
+            "threshold": "all"
+          },
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 10,
+            "windowDays": 4
+          },
+          "dependsOn": [
+            "activer-2fa"
+          ],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "mises-a-jour",
+          "order": 2,
+          "title": "Activer les mises à jour automatiques (PC et téléphone)",
+          "kind": "S",
+          "config": {},
+          "dependsOn": [],
+          "mandatory": false,
+          "optional": false
+        },
+        {
+          "id": "sauvegarde",
+          "order": 3,
+          "title": "Mettre en place une sauvegarde",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 14
+          },
+          "dependsOn": [
+            "autorisations"
+          ],
+          "mandatory": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "order": 4,
+      "title": "Bilan",
+      "steps": [
+        {
+          "id": "bilan",
+          "order": 1,
+          "title": "Faire le bilan",
+          "kind": "S",
+          "config": {},
+          "schedule": {
+            "anchor": "start",
+            "offsetDays": 14,
+            "windowDays": 7
+          },
+          "dependsOn": [
+            "gestionnaire",
+            "migrer-comptes",
+            "activer-2fa",
+            "verifier-fuites",
+            "autorisations",
+            "mises-a-jour",
+            "sauvegarde"
+          ],
+          "mandatory": false,
+          "optional": false,
+          "notePrompt": "Ce que j'ai découvert ?"
+        }
+      ]
+    }
+  ]
+}
