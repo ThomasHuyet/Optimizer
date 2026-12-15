@@ -1,0 +1,32 @@
+# Dependabot propose chaque semaine des PR de mise à jour.
+# Mineures et correctifs groupés en une PR ; majeures séparées (mergées par Thomas).
+# Les failles connues déclenchent en plus des PR de sécurité dès leur publication
+# (réglage « Dependabot security updates » du repo).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "Dépendances"
+    groups:
+      app:
+        dependency-type: production
+        update-types: [minor, patch]
+      outils:
+        dependency-type: development
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "CI"
+    groups:
+      actions:
+        patterns: ["*"]
