@@ -1,57 +1,44 @@
-import { catalog } from './catalog/catalog'
-import type { Template } from './catalog/schema'
+import { NavLink, Route, Routes, useLocation } from 'react-router'
+import { BackupPage } from './pages/BackupPage'
+import { CatalogPage } from './pages/CatalogPage'
+import { GoalPage } from './pages/GoalPage'
+import { GoalsPage } from './pages/GoalsPage'
+import { LaunchPage } from './pages/launch/LaunchPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { TemplatePage } from './pages/TemplatePage'
 
-const CATEGORY_LABELS: Record<Template['category'], string> = {
-  sport: 'Sport',
-  creatif: 'Créatif',
-  cuisine: 'Cuisine',
-  evenement: 'Événements et voyages',
-  apprentissage: 'Apprentissage',
-  pratique: 'Vie pratique',
-  entrepreneuriat: 'Entrepreneuriat',
-}
-
-function formatDuration({ min, max }: Template['durationDays']): string {
-  const inWeeks = min % 7 === 0 && max % 7 === 0 && min >= 14
-  const [a, b, unit] = inWeeks ? [min / 7, max / 7, 'sem.'] : [min, max, 'j']
-  return a === b ? `${a} ${unit}` : `${a} à ${b} ${unit}`
-}
-
-/** Dans la liste, les paramètres pas encore saisis s'affichent « … ». */
-const withoutParams = (text: string) => text.replace(/\{[^{}]+\}/g, '…')
+const tabClass = (isActive: boolean) =>
+  `flex-1 px-4 py-3 text-center text-sm font-medium sm:flex-none ${isActive ? 'text-sky-400' : 'text-slate-400 hover:text-slate-200'}`
 
 export function App() {
-  const valid = catalog.filter((entry) => entry.template)
-  const invalid = catalog.filter((entry) => entry.errors)
-
+  // « Mes objectifs » reste actif sur la page d'un objectif et sur la sauvegarde.
+  const onCatalog = useLocation().pathname.startsWith('/catalogue')
   return (
-    <main className="mx-auto max-w-xl px-4 py-8">
-      <h1 className="text-3xl font-bold tracking-tight">Optimizer</h1>
-      <p className="mt-1 text-slate-400">{valid.length} templates disponibles</p>
+    <>
+      {/* Onglets : en bas sur mobile (à portée de pouce), en haut sur PC. */}
+      <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-slate-800 bg-slate-900/95 backdrop-blur sm:static sm:border-t-0 sm:border-b">
+        <div className="mx-auto flex max-w-xl items-center sm:gap-2">
+          <span className="hidden pr-4 font-bold sm:block">Optimizer</span>
+          <NavLink to="/" className={tabClass(!onCatalog)}>
+            Mes objectifs
+          </NavLink>
+          <NavLink to="/catalogue" className={tabClass(onCatalog)}>
+            Catalogue
+          </NavLink>
+        </div>
+      </nav>
 
-      <ul className="mt-6 space-y-3">
-        {valid.map(({ file, template }) => (
-          <li key={file} className="rounded-xl bg-slate-800 p-4">
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 className="font-semibold">{withoutParams(template!.title)}</h2>
-              <span className="shrink-0 text-sm text-slate-400">{formatDuration(template!.durationDays)}</span>
-            </div>
-            <p className="mt-1 text-xs uppercase tracking-wide text-sky-400">{CATEGORY_LABELS[template!.category]}</p>
-            <p className="mt-2 text-sm text-slate-300">{template!.description}</p>
-          </li>
-        ))}
-      </ul>
-
-      {invalid.length > 0 && (
-        <section className="mt-8 rounded-xl border border-red-500 p-4 text-sm text-red-300">
-          <h2 className="font-semibold">Templates invalides</h2>
-          {invalid.map(({ file, errors }) => (
-            <p key={file} className="mt-2">
-              {file} : {errors!.join(' ; ')}
-            </p>
-          ))}
-        </section>
-      )}
-    </main>
+      <main className="mx-auto max-w-xl px-4 pt-8 pb-24 sm:pb-12">
+        <Routes>
+          <Route index element={<GoalsPage />} />
+          <Route path="catalogue" element={<CatalogPage />} />
+          <Route path="catalogue/:templateId" element={<TemplatePage />} />
+          <Route path="catalogue/:templateId/lancer" element={<LaunchPage />} />
+          <Route path="objectifs/:goalId" element={<GoalPage />} />
+          <Route path="sauvegarde" element={<BackupPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </>
   )
 }
