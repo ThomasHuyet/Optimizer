@@ -121,6 +121,7 @@ export function checkTemplate(template: Template): RuleError[] {
 
   // ---------- Règles par étape ----------
   const deps = effectiveDependencies(template)
+  const stepById = new Map(orderedSteps(template).map((step) => [step.id, step]))
   let hasTargetAnchor = false
 
   for (const phase of template.phases) {
@@ -146,6 +147,11 @@ export function checkTemplate(template: Template): RuleError[] {
         if (schedule.anchor === 'target') hasTargetAnchor = true
         if (schedule.anchor === 'previous' && deps.get(step.id)?.length !== 1) {
           report(`${path}.schedule`, 'anchor "previous" exige exactement une dépendance')
+        }
+        // Extension E4 : retirer l'étape optionnelle laisserait cette étape sans ancre.
+        const anchorStep = schedule.anchor === 'previous' ? stepById.get(deps.get(step.id)?.[0] ?? '') : undefined
+        if (anchorStep?.optional) {
+          report(`${path}.schedule`, `anchor "previous" sur une étape optionnelle (${anchorStep.id}) : interdit`)
         }
         if (schedule.anchor === 'start' && schedule.offsetDays < 0) {
           report(`${path}.schedule`, 'ancrage sur le début : offsetDays doit être ≥ 0')

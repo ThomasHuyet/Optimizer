@@ -20,3 +20,8 @@ export const catalog: CatalogEntry[] = Object.entries(files)
       ? { file, template: result.template }
       : { file, errors: result.errors.map((e) => `${e.path} : ${e.message}`) }
   })
+
+/** Templates valides, par id. */
+export function templateById(id: string | undefined): Template | undefined {
+  return catalog.find((entry) => entry.template?.id === id)?.template
+}

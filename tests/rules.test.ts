@@ -113,3 +113,9 @@ describe('dépendances effectives', () => {
     expect(deps.get('debut')).toEqual([])
   })
 })
+
+describe('extension E4', () => {
+  it('une étape ancrée sur la précédente ne peut pas dépendre d’une étape optionnelle', () => {
+    expectError((t) => (stepOf(t, 'attente').optional = true), 'anchor "previous" sur une étape optionnelle (attente)')
+  })
+})
