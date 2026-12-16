@@ -47,3 +47,12 @@ export function PageTitle({ children, subtitle }: { children: ReactNode; subtitl
     </header>
   )
 }
+
+/** Barre d'avancement, `value` entre 0 et 1. */
+export function ProgressBar({ value, label }: { value: number; label: string }) {
+  return (
+    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-700" role="progressbar" aria-label={label} aria-valuenow={Math.round(value * 100)} aria-valuemin={0} aria-valuemax={100}>
+      <div className="h-full rounded-full bg-sky-400" style={{ width: `${Math.round(value * 100)}%` }} />
+    </div>
+  )
+}

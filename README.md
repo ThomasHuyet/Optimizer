@@ -35,8 +35,8 @@ templates/            9 templates V1 (un fichier JSON par template) + JSON Schem
 src/catalog/schema.ts schémas Zod du catalogue (forme des données)
 src/catalog/rules.ts  règles croisées (ids, dépendances, paramètres…)
 src/catalog/catalog.ts chargement et validation des templates dans l'app
-src/tracking/         suivi : schémas, base Dexie, lancement (buildGoal), dates prévues, sauvegarde
-src/pages/            écrans (catalogue, lancement, mes objectifs, objectif, sauvegarde)
+src/tracking/         suivi : schémas, base Dexie, lancement (buildGoal), dates prévues, moteur du suivi (progress), actions, sauvegarde
+src/pages/            écrans (catalogue, lancement, mes objectifs, objectif et cartes d’étape, sauvegarde)
 src/lib/days.ts       calculs de jours (format AAAA-MM-JJ)
 scripts/              validation des templates (CI) et export du JSON Schema
 tests/                tests Vitest

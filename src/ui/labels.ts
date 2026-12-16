@@ -1,7 +1,7 @@
 import type { Template } from '../catalog/schema'
 import { formatDay } from '../lib/days'
 import type { PlannedDates } from '../tracking/plan'
-import type { GoalStep, StepStatus } from '../tracking/schema'
+import type { GoalStep, LogEntry, StepStatus } from '../tracking/schema'
 
 export const CATEGORY_LABELS: Record<Template['category'], string> = {
   sport: 'Sport',
@@ -75,3 +75,47 @@ export function describeStep(step: GoalStep): string {
 
 /** Dans la liste, les paramètres pas encore saisis s'affichent « … ». */
 export const withoutParams = (text: string) => text.replace(/\{[^{}]+\}/g, '…')
+
+/** « 1,05 » ou « B1 », avec l'unité si elle existe. */
+export function formatMeasure(value: number | string, unit?: string): string {
+  const text = typeof value === 'number' ? value.toLocaleString('fr-FR', { maximumFractionDigits: 3 }) : value
+  return unit ? `${text} ${unit}` : text
+}
+
+/** Libellé d'une entrée du journal pour l'historique d'une étape. */
+export function describeEntry(entry: LogEntry, step: GoalStep): string {
+  const unit = step.kind === 'M' ? step.config.unit : undefined
+  const itemLabel = () => (step.kind === 'C' ? (step.config.items.find((item) => item.id === entry.itemId)?.label ?? 'item retiré') : '')
+  switch (entry.type) {
+    case 'check':
+      return 'Faite'
+    case 'uncheck':
+      return 'Décochée'
+    case 'item_check':
+      return `Coché : ${itemLabel()}`
+    case 'item_uncheck':
+      return `Décoché : ${itemLabel()}`
+    case 'session':
+      return entry.minutes ? `Session de ${entry.minutes} min` : 'Session'
+    case 'measure':
+      return `Mesure : ${formatMeasure(entry.value!, unit)}`
+    case 'note':
+      return `Note : ${entry.text}`
+    case 'skip':
+      return 'Étape sautée'
+    case 'cancel':
+      return 'Annulation'
+  }
+}
+
+/** « +2 d'avance », « 3 de retard » ou « dans les temps ». */
+export function formatPace(gap: number): string {
+  if (gap > 0) return `${gap} d’avance`
+  if (gap < 0) return `${-gap} de retard`
+  return 'dans les temps'
+}
+
+/** Instant affiché en jour et heure locaux : « mer. 16 déc., 18:02 ». */
+export function formatInstant(instant: string): string {
+  return new Date(instant).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+}
