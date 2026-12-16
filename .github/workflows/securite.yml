@@ -1,7 +1,7 @@
 # Audit de sécurité : tourne à chaque PR, à chaque push sur main,
 # chaque lundi matin (pour attraper les nouvelles failles même sans commit)
 # et à la demande (onglet Actions > Sécurité > Run workflow).
-# Procédure complète : vault One-Piece, Projets/Jarvis/Audits de sécurité.md
+# Procédure complète : vault One-Piece, Agents/Jarvis/Audits de sécurité.md
 name: Sécurité
 
 on:
